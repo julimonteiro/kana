@@ -7,11 +7,25 @@ android {
         applicationId = "com.julio.kanadiario"
         minSdk = 24
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = (System.getenv("VERSION_CODE") ?: "1").toInt()
+        versionName = System.getenv("VERSION_CODE")?.let { "1.$it" } ?: "1.0"
+    }
+    signingConfigs {
+        create("kana") {
+            val ks = System.getenv("KEYSTORE_FILE")
+            if (ks != null) {
+                storeFile = file(ks)
+                storePassword = System.getenv("KEYSTORE_PASSWORD")
+                keyAlias = "kana"
+                keyPassword = System.getenv("KEYSTORE_PASSWORD")
+            }
+        }
     }
     buildTypes {
-        release { isMinifyEnabled = false }
+        release {
+            isMinifyEnabled = false
+            if (System.getenv("KEYSTORE_FILE") != null) signingConfig = signingConfigs.getByName("kana")
+        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

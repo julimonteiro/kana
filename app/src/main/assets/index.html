@@ -632,5 +632,32 @@ bootUnits();
 drawTop();drawBoard();drawWord();drawShare();
 }
 </script>
+<style>
+#updb{position:fixed;left:12px;right:12px;bottom:84px;z-index:50;display:none;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:14px;background:var(--paper);border:2px solid var(--line);color:var(--ink);font-weight:700;box-shadow:0 3px 0 var(--line)}
+#updb.on{display:flex}#updb button{min-height:36px;padding:4px 14px}
+#updi svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<div id="updb" role="status"><span id="updt"></span><button id="updg" hidden></button></div>
+<script>
+(function(){
+if(!window.KanaUpdate)return;
+var b=document.getElementById("updb"),t=document.getElementById("updt"),g=document.getElementById("updg"),manual=false,hide;
+function show(msg,btn,fn,auto){clearTimeout(hide);t.textContent=msg;g.hidden=!btn;if(btn){g.textContent=btn;g.onclick=fn}b.classList.add("on");if(auto)hide=setTimeout(function(){b.classList.remove("on")},3500)}
+window.kanaUpdate=function(st,d){
+ if(st==="available")show("Nova versão disponível ("+d+")","Atualizar",function(){KanaUpdate.install();show("Baixando… 0%")});
+ else if(st==="uptodate"){if(manual)show("Você já está na versão mais recente.",0,0,1)}
+ else if(st==="progress")show("Baixando… "+d+"%");
+ else if(st==="installing")b.classList.remove("on");
+ else if(st==="needperm")show("Permita instalar apps desta fonte e toque em Atualizar de novo.","Atualizar",function(){KanaUpdate.install()});
+ else if(st==="error"){if(manual||b.classList.contains("on"))show("Não consegui atualizar: "+d,0,0,1)}
+};
+var thm=document.getElementById("thm");
+var i=document.createElement("button");i.id="updi";i.className="thm";i.setAttribute("aria-label","Verificar atualização");
+i.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>';
+i.onclick=function(){manual=true;show("Verificando…");KanaUpdate.check()};
+thm.parentNode.insertBefore(i,thm);
+setTimeout(function(){KanaUpdate.check()},1500);
+})();
+</script>
 </body>
 </html>
