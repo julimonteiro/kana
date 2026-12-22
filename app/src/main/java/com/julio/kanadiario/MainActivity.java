@@ -103,7 +103,7 @@ public class MainActivity extends AppCompatActivity {
                 i.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"application/zip", "application/x-zip-compressed", "application/octet-stream"});
                 i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, params.getMode() == FileChooserParams.MODE_OPEN_MULTIPLE);
                 try {
-                    filePicker.launch(Intent.createChooser(i, "Escolher zip"));
+                    filePicker.launch(Intent.createChooser(i, null));
                 } catch (Exception e) {
                     pendingFiles = null;
                     return false;

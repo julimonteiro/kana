@@ -121,18 +121,19 @@ footer{padding:24px 0 10px!important}
 .ubx svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .path{display:flex;flex-direction:column;align-items:center;gap:14px;padding:26px 0 10px}
 .pr{position:relative;transform:translateX(var(--x));display:grid;justify-items:center;gap:4px}
-.pr .pn.cur+small{margin-top:8px}
+.pr .pn.cur+small{margin-top:20px}
 .pr small{font-size:12.5px;font-weight:900;color:var(--mute);font-variant-numeric:tabular-nums}
-.pn{width:76px;height:70px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;transform:none;transition:transform .08s}
+.pn{position:relative;width:74px;height:74px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;transform:none;transition:transform .08s}
 .pn span{display:grid;place-items:center}.pn svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .pn.dn{background:var(--kin);color:#fff;box-shadow:0 7px 0 var(--kinD)}
-.pn.cur{background:var(--aiB);color:#fff;box-shadow:0 7px 0 var(--aiD),0 0 0 9px var(--bg),0 0 0 15px color-mix(in srgb,var(--aiB) 30%,var(--line))}
+.pn.cur{background:var(--aiB);color:#fff;box-shadow:0 7px 0 var(--aiD)}
+.pn.cur::before{content:"";position:absolute;width:103px;height:103px;left:calc(50% - 51.5px);top:calc(50% + 3.5px - 51.5px);border-radius:50%;border:6px solid color-mix(in srgb,var(--aiB) 30%,var(--line));box-sizing:border-box;pointer-events:none}
 .pn.fu{background:var(--line);color:color-mix(in srgb,var(--mute) 60%,var(--line));box-shadow:0 7px 0 color-mix(in srgb,var(--line) 70%,#000 12%)}.pn.fu svg{fill:currentColor;stroke:none}
 .pn:active{transform:translateY(5px)}.pn.dn:active{box-shadow:0 2px 0 var(--kinD)}.pn.fu:active{box-shadow:0 2px 0 color-mix(in srgb,var(--line) 70%,#000 12%)}
-.bub{position:absolute;top:-46px;z-index:1;background:var(--paper);color:var(--aiB);border:2px solid var(--line);border-radius:12px;padding:6px 14px;font-size:15px;font-weight:900;letter-spacing:.04em;white-space:nowrap;animation:bob 1.4s ease-in-out infinite}
+.bub{position:absolute;top:-58px;z-index:1;background:var(--paper);color:var(--aiB);border:2px solid var(--line);border-radius:12px;padding:6px 14px;font-size:15px;font-weight:900;letter-spacing:.04em;white-space:nowrap;animation:bob 1.4s ease-in-out infinite}
 .bub::after{content:"";position:absolute;left:50%;bottom:-8px;width:12px;height:12px;background:var(--paper);border:2px solid var(--line);border-top:0;border-left:0;transform:translateX(-50%) rotate(45deg)}
 @keyframes bob{50%{transform:translateY(-4px)}}
-.pr:has(.bub){margin-top:40px}
+.pr:has(.bub){margin-top:48px}
 .unit+.unit{margin-top:24px}
 .kadd{display:grid;justify-items:center;text-align:center;gap:6px;padding:18px 0 8px}.kadd b{font-size:17px}.kadd small{color:var(--mute);font-size:13.5px}
 .pn.add{background:var(--paper);color:var(--mute);border:3px dashed var(--line);box-shadow:none}
@@ -198,6 +199,19 @@ footer{padding:24px 0 10px!important}
 .kbig h3{font-size:24px}.kbig p{margin:0;color:rgba(228,243,250,.75)}
 .kbig .pri{background:var(--aiL);border-color:var(--aiL);color:#121a38;box-shadow:none;min-width:220px}
 .kpv .times div{background:rgba(0,0,0,.25);border-color:transparent;color:rgba(228,243,250,.75)}.kpv .times b{color:#eef1fb}
+.kpw{height:100%;min-height:0;gap:clamp(6px,1.5dvh,14px);padding:clamp(8px,1.5dvh,12px) 18px calc(clamp(10px,2dvh,28px) + env(safe-area-inset-bottom))}
+.kib{width:clamp(42px,6dvh,52px);height:clamp(42px,6dvh,52px)}
+.kcov{width:min(52vw,24dvh);border-radius:min(30px,4dvh)}.kcov b{font-size:min(64px,8dvh)}.kcov span{font-size:min(17px,2.3dvh)}
+.ktt{font-size:clamp(22px,4dvh,34px);margin-top:0;line-height:1.1}
+.kround{width:clamp(46px,7dvh,56px);height:clamp(46px,7dvh,56px)}.kround.big{width:clamp(54px,8.5dvh,72px);height:clamp(54px,8.5dvh,72px)}
+.kpill{min-height:clamp(52px,7.5dvh,64px)}
+.kbtns{margin:clamp(2px,1dvh,10px) 0 clamp(4px,1.5dvh,14px);gap:clamp(14px,4vw,22px)}
+.kplay{width:clamp(86px,13dvh,120px);height:clamp(86px,13dvh,120px)}.kplay .ico{width:clamp(30px,4.5dvh,40px);height:clamp(30px,4.5dvh,40px)}
+#kctl{margin-top:auto}
+.ktool button{min-height:clamp(40px,6dvh,48px)}
+.ktool button{white-space:nowrap}
+@media(max-width:400px){.ktool{padding:4px 6px}.ktool button{font-size:12.5px;gap:4px;padding:4px 5px}.ktool svg{width:20px;height:20px}}
+@media(max-height:760px){.ktt{display:none}.kmeta{font-size:13.5px}}
 .klist{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:6px;background:rgba(0,0,0,.25);border-radius:18px;padding:10px}
 .klist button{min-height:44px;font-size:13.5px;padding:4px;background:rgba(255,255,255,.06);border:1.5px solid rgba(185,200,245,.3);color:#eef1fb;box-shadow:none}
 .klist button.d{border-color:var(--aiL);color:var(--aiL)}.klist button.c{background:var(--aiL);color:#121a38}
@@ -284,6 +298,50 @@ footer{color:var(--mute);font-size:14px;padding:34px 0 44px}
 .tiles.new div{border-color:var(--ai);box-shadow:0 3px 0 var(--ai)}
 .tiles.bad div{border-color:var(--shu);box-shadow:0 3px 0 var(--shu)}
 </style>
+<style>
+/* player: calmo, com o fundo do app */
+.ls.kpv{background:var(--bg);color:var(--ink)}
+.kpv .kib{background:var(--paper);border:2px solid var(--line);color:var(--ink)}
+.kpv .kclk{font-size:18px;color:var(--mute)}
+.kpv .kcov{background:var(--paper);color:var(--ink);border:2px solid var(--line);box-shadow:0 5px 0 var(--line);width:min(46vw,22dvh)}
+.kpv .kcov span{color:var(--mute);opacity:1}
+.kpv .kcov::after{background:var(--aiB);width:28px;height:28px;font-size:17px;top:8px;right:8px;border-radius:9px}
+.kpv #kstage{flex:1;display:flex;flex-direction:column;justify-content:center}
+.kpv #kctl{margin-top:0}
+.kpv .ktt,.kpv .kdots,.kpv .kmeta,.kpv .kch{display:none!important}
+.kpv .kst{background:none;flex-direction:column;justify-content:center;gap:6px;padding:0;text-align:center}
+.kpv .kst small{font-size:13px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.kpv .kst b{font-size:clamp(22px,3.6dvh,28px);font-weight:900}
+.kdot{display:flex;gap:10px;justify-content:center;margin-top:4px}
+.kdot i{width:14px;height:14px;border-radius:50%;background:var(--line)}.kdot i.on{background:var(--aiB)}.kdot i.now{background:none;box-shadow:inset 0 0 0 3px var(--aiB)}
+.kpv #kseek{accent-color:var(--aiB)}
+.kpv .ktimes{color:var(--mute)}
+.kpv .kround{background:var(--paper);border:2px solid var(--line);color:var(--ink);box-shadow:0 4px 0 var(--line)}
+.kpv .kplay{color:#fff}.kpv .kplay .wave path{fill:var(--aiB)}
+.kpv .ktool{background:none;color:var(--mute);padding:0}
+.kpv .ktool button{color:var(--mute);font-size:13.5px}
+.kpv .kbig{background:var(--paper);border:2px solid var(--line)}.kpv .kbig p{color:var(--mute)}.kpv .kbig small{color:var(--aiB)!important}
+.kpv .kbig .pri{background:var(--aiB);border-color:var(--aiB);color:#fff;box-shadow:0 4px 0 var(--aiD)}
+.kpv .times div{background:var(--bg);color:var(--mute)}.kpv .times b{color:var(--ink)}
+.kpv .klist{background:var(--paper);border:2px solid var(--line)}
+.kpv .klist button{background:var(--bg);border-color:var(--line);color:var(--ink)}.kpv .klist button.d{border-color:var(--kin);color:var(--kinD)}.kpv .klist button.c{background:var(--aiB);border-color:var(--aiB);color:#fff}
+</style>
+<style>
+/* qualquer tamanho de tela */
+.hero .days i{width:auto;min-width:0}
+@media(max-width:350px){.brand b{font-size:16px}.stc{font-size:14px;padding:4px 3px}.stc svg{width:18px;height:18px}.thm{width:36px;height:36px}.horb{width:110px;height:110px}.horb span{width:88px;height:88px;font-size:48px}}
+@media(max-height:520px){
+ .abar .wrap{height:48px}.mini{width:30px;height:30px;font-size:18px}
+ #v-k .tabs{top:50px}.tabs button{min-height:44px}
+ .ub{position:static}
+ .bnav div{padding:4px 12px}.bnav button{min-height:44px;flex-direction:row;gap:8px;font-size:13px}.bnav svg{width:22px;height:22px}.bnav b{font-size:20px;line-height:22px}
+ .view{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+ .hero{grid-template-columns:auto 1fr;text-align:left;justify-items:stretch;column-gap:20px}.hero .hk,.hero #gonote,.hero .go,.hero .dlab,.hero .days{grid-column:2}.hero .horb{grid-column:1;grid-row:1/span 5;align-self:center}
+ .kpv .kcov{display:none}
+ .kpw{max-width:640px}
+}
+@media(min-width:700px){.wd{max-width:620px}.bnav div{max-width:620px}.abar .wrap{max-width:620px}}
+</style>
 <div class="ls kpv" id="kp" role="dialog" aria-modal="true" aria-label="Áudio do Kumon">
  <div class="kpw">
   <div class="kph"><button class="kib" id="kpx" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><span class="kclk" id="kclock"></span><button class="kib" id="kpl" aria-label="Lista de bloquinhos"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 12h8M8 15h8"/></svg></button></div>
@@ -311,6 +369,17 @@ footer{color:var(--mute);font-size:14px;padding:34px 0 44px}
 
 <script src="jszip.min.js"></script>
 <script>
+const LANG=((navigator.languages&&navigator.languages[0])||navigator.language||"pt").toLowerCase();
+const LG=LANG.startsWith("pt")?"pt":LANG.startsWith("es")?"es":"en";
+const LOC=LG==="pt"?"pt-BR":LG==="es"?"es":"en";
+const I18N={en:{"Básicos": "Basics", "Os 46 do gojūon.": "The 46 of the gojūon.", "Com dakuten": "With dakuten", "Os dois risquinhos (゛) e a bolinha (゜) mudam o som.": "The two little marks (゛) and the circle (゜) change the sound.", "Combinados": "Combinations", "Caractere + ゃ ゅ ょ pequeno vira uma sílaba só.": "A character + small ゃ ゅ ょ becomes one syllable.", "Caractere + ャ ュ ョ pequeno vira uma sílaba só.": "A character + small ャ ュ ョ becomes one syllable.", "っ pequeno": "Small っ", "ッ pequeno": "Small ッ", "Dobra a consoante que vem depois.": "Doubles the consonant that follows.", "Vogais longas": "Long vowels", "Segura a vogal por mais tempo.": "Hold the vowel a bit longer.", "Os 46 do gojūon, uma linha por lição.": "The 46 of the gojūon, one row per lesson.", "Os mesmos sinais do hiragana: ゛ e ゜.": "The same marks as hiragana: ゛ and ゜.", "Em katakana, o traço ー alonga a vogal.": "In katakana, the dash ー lengthens the vowel.", "Os dois tracinhos ficam quase deitados e o último traço sobe de baixo. Não confunde com ツ.": "The two short strokes lie almost flat and the last stroke goes up from below. Don't mix it up with ツ.", "Os dois tracinhos ficam em pé e o último traço desce de cima. Não confunde com シ.": "The two short strokes stand upright and the last stroke comes down from the top. Don't mix it up with シ.", "O traço longo desce de cima. Não confunde com ン.": "The long stroke comes down from the top. Don't mix it up with ン.", "O traço longo sobe de baixo. Não confunde com ソ.": "The long stroke goes up from below. Don't mix it up with ソ.", "Igual ao kanji 力, força.": "Same as the kanji 力, strength.", "Igual ao kanji 二, dois.": "Same as the kanji 二, two.", "Igual ao kanji 工.": "Same as the kanji 工.", "Quase igual ao kanji 八, oito.": "Almost the same as the kanji 八, eight.", "Quase igual ao kanji 口, boca.": "Almost the same as the kanji 口, mouth.", "Quase só aparece como partícula, e mesmo assim é raro.": "It almost only shows up as a particle, and even then it's rare.", "Não confunde com ケ e タ.": "Don't mix it up with ケ and タ.", "cerejeira": "cherry blossom", "gato": "cat", "cachorro": "dog", "montanha": "mountain", "água": "water", "céu": "sky", "flor": "flower", "amigo": "friend", "obrigado": "thank you", "dinheiro": "money", "trem": "train", "trabalho": "work", "mar": "sea", "noite": "night", "ovo": "egg", "arroz, refeição": "rice, meal", "carro": "car", "chuva": "rain", "estrela": "star", "sentimento": "feeling", "sorvete": "ice cream", "faca": "knife", "tênis": "tennis", "hotel": "hotel", "tomate": "tomato", "câmera": "camera", "anotação": "memo, note", "anime": "anime", "gravata": "necktie", "salada": "salad", "melão": "melon", "limão": "lemon", "leite": "milk", "mangá": "manga", "presunto": "ham", "caneta": "pen", "pão": "bread", "televisão": "television", "ônibus": "bus", "rádio": "radio", "celular": "smartphone", "computador": "computer", "ar-condicionado": "air conditioner", "omurice": "omurice", "café": "coffee", "videogame": "video game", "bolo": "cake", "táxi": "taxi", "caderno": "notebook", "curry": "curry", "queijo": "cheese", "robô": "robot", "bateria": "drums", "baixo": "bass", "Como se lê? Uma chance só, e amanhã tem outra.": "How do you read it? One try only, and there's a new one tomorrow.", "Acertou!": "Correct!", "Não foi dessa vez.": "Not this time.", "Significa <b>{0}</b>. Amanhã tem outra.": "It means <b>{0}</b>. New one tomorrow.", "🔊 Ouvir": "🔊 Listen", "🔊 Ouvir de novo": "🔊 Listen again", "ainda não": "not yet", "Palavra do dia {0}": "Word of the day {0}", "Copiado ✓": "Copied ✓", "Seleciona e copia": "Select and copy", "Copiar resultado": "Copy result", "{0} de 14": "{0} of 14", "Treinar de novo": "Train again", "Treinar 5 min": "Train 5 min", "Hoje: lição {0} de katakana ({1}) e um pouco de hiragana.": "Today: katakana lesson {0} ({1}) and a bit of hiragana.", "Hoje: revisão misturada, puxando pelo que você mais erra.": "Today: mixed review, focused on what you miss the most.", "Hiragana · revisão": "Hiragana · review", "{0} de {1} dominados": "{0} of {1} mastered", "Você já sabe, então ele entra em todo treino puxando pelo que você mais erra. Os dourados com 済 estão dominados.": "You already know it, so it shows up in every session, focused on what you miss the most. The gold ones with 済 are mastered.", "{0} de {1} linhas liberadas": "{0} of {1} rows unlocked", "Todas as linhas liberadas. Agora katakana também é revisão, com combinados, ッ e vogais longas.": "All rows unlocked. Katakana is now review too, with combinations, ッ and long vowels.", "A próxima lição traz a linha {0}.": "The next lesson brings the row {0}.", "Pra liberar a linha {0}, acerta cada caractere da linha {1} pelo menos 3 vezes. Os treinos vão puxando por eles.": "To unlock the {0} row, get each character of the {1} row right at least 3 times. Your sessions will keep bringing them up.", "Katakana do zero": "Katakana from scratch", "{0} de {1} linhas": "{0} of {1} rows", "Libera quando você terminar as 11 linhas dos básicos.": "Unlocks when you finish the 11 basic rows.", "Lição {0} · novo {1} de {2}": "Lesson {0} · new {1} of {2}", "leitura": "reading", "em hiragana": "in hiragana", "Olha, ouve e compara com o hiragana.": "Look, listen and compare with the hiragana.", "Começar o quiz": "Start the quiz", "Próximo": "Next", "Como se lê?": "How do you read it?", "Qual é este som?": "Which one is this sound?", "Qual é o katakana deste hiragana?": "Which katakana matches this hiragana?", "O que você ouviu?": "What did you hear?", "Verificar": "Check", "Isso!": "Yes!", "Era": "It was", "Ele volta no fim do treino.": "It comes back at the end of the session.", "Lição {0} feita": "Lesson {0} done", "Treino de hoje feito": "Today's session done", "Linha nova liberada": "New row unlocked", "Pra revisar, vão aparecer mais": "To review, they'll show up more", "Sem erro nenhum. Os próximos treinos puxam outros caracteres.": "No mistakes at all. The next sessions will bring other characters.", "de {0}": "of {0}", "Dia marcado ✓": "Day checked ✓", "Fechar": "Close", "Lição": "Lesson", "Áudios": "Audio", "Nenhum zip ainda": "No zip yet", "Carrega o zip com os áudios do Kumon (tipo o 2A.zip). Fica guardado neste aparelho, então é só uma vez.": "Load the zip with your Kumon audio (like 2A.zip). It stays saved on this device, so you only do it once.", "Carregar zip": "Load zip", "{0} áudios": "{0} audio files", "Unidade {0} · {1}": "Unit {0} · {1}", "Bloquinhos ": "Booklets ", "{0} de {1} feitos": "{0} of {1} done", "Tirar {0}": "Remove {0}", "COMEÇAR": "START", "Bloquinho {0}": "Booklet {0}", ", feito": ", done", "Adicionar zip": "Add zip", "Cada zip novo vira uma unidade nova aqui.": "Each new zip becomes a new unit here.", "Não consegui carregar o leitor de zip. Confere a internet e recarrega a página.": "Couldn't load the zip reader. Check your connection and reload the page.", "Abrindo o zip... pode levar alguns segundos.": "Opening the zip... this may take a few seconds.", "Não achei áudio nesse zip.": "No audio found in this zip.", "Não consegui usar: {0}": "Couldn't use: {0}", "Tirar {0} da trilha? O que você já fez continua marcado se carregar de novo.": "Remove {0} from the path? What you've done stays checked if you load it again.", "Abrindo seus áudios...": "Opening your audio...", "Abrindo o zip...": "Opening the zip...", "{0}% feito": "{0}% done", "{0} bloquinhos faltando": "{0} booklets left", "Bloquinho {0} de {1}": "Booklet {0} of {1}", "Não consegui abrir esse áudio.": "Couldn't open this audio.", "Carregando o áudio...": "Loading the audio...", "2 de 3": "2 of 3", "Agora faz as 5 páginas": "Now do the 5 pages", "Começou às {0}": "Started at {0}", "Terminei as páginas": "I finished the pages", "Bloquinho completo": "Booklet complete", "Feito! 🎉": "Done! 🎉", "começou": "started", "terminou": "finished", "no total": "in total", "Antes das páginas": "Before the pages", "Depois das páginas": "After the pages", "Ouça {0} vezes": "Listen {0} times", "Todos os bloquinhos deste zip estão feitos. 🎉": "Every booklet in this zip is done. 🎉", "Kana diário": "Daily Kana", "Treino de hoje": "Today's session", "Últimos 14 dias": "Last 14 days", "Palavra do dia": "Word of the day", "Resultado de hoje": "Today's result", "Treino": "Session", "Palavra": "Word", "Toca num caractere pra ouvir.": "Tap a character to hear it.", "Início": "Home", "Tabela": "Chart", "Do começo": "From the start", "Pular etapa": "Skip step", "Dias seguidos": "Day streak", "Dias dos últimos 7": "Days in the last 7", "Kana dominados": "Kana mastered", "Modo escuro": "Dark mode", "Modo claro": "Light mode", "Lista de bloquinhos": "Booklet list", "Bloquinho anterior": "Previous booklet", "Próximo bloquinho": "Next booklet", "Posição do áudio": "Audio position", "Voltar 10 segundos": "Back 10 seconds", "Avançar 10 segundos": "Forward 10 seconds", "Tocar": "Play", "Pausar": "Pause", "Velocidade": "Speed", "Ouvir do começo": "Listen from the start", "Sair do treino": "Leave session", "Navegação": "Navigation", "Áudio do Kumon": "Kumon audio", "Hiragana": "Hiragana", "Katakana": "Katakana"},es:{"Básicos": "Básicos", "Os 46 do gojūon.": "Los 46 del gojūon.", "Com dakuten": "Con dakuten", "Os dois risquinhos (゛) e a bolinha (゜) mudam o som.": "Las dos rayitas (゛) y el circulito (゜) cambian el sonido.", "Combinados": "Combinadas", "Caractere + ゃ ゅ ょ pequeno vira uma sílaba só.": "Un carácter + ゃ ゅ ょ pequeña forma una sola sílaba.", "Caractere + ャ ュ ョ pequeno vira uma sílaba só.": "Un carácter + ャ ュ ョ pequeña forma una sola sílaba.", "っ pequeno": "っ pequeña", "ッ pequeno": "ッ pequeña", "Dobra a consoante que vem depois.": "Duplica la consonante que sigue.", "Vogais longas": "Vocales largas", "Segura a vogal por mais tempo.": "Alarga un poco la vocal.", "Os 46 do gojūon, uma linha por lição.": "Los 46 del gojūon, una fila por lección.", "Os mesmos sinais do hiragana: ゛ e ゜.": "Las mismas marcas del hiragana: ゛ y ゜.", "Em katakana, o traço ー alonga a vogal.": "En katakana, la raya ー alarga la vocal.", "Os dois tracinhos ficam quase deitados e o último traço sobe de baixo. Não confunde com ツ.": "Los dos trazos cortos van casi acostados y el último sube desde abajo. No lo confundas con ツ.", "Os dois tracinhos ficam em pé e o último traço desce de cima. Não confunde com シ.": "Los dos trazos cortos van de pie y el último baja desde arriba. No lo confundas con シ.", "O traço longo desce de cima. Não confunde com ン.": "El trazo largo baja desde arriba. No lo confundas con ン.", "O traço longo sobe de baixo. Não confunde com ソ.": "El trazo largo sube desde abajo. No lo confundas con ソ.", "Igual ao kanji 力, força.": "Igual al kanji 力, fuerza.", "Igual ao kanji 二, dois.": "Igual al kanji 二, dos.", "Igual ao kanji 工.": "Igual al kanji 工.", "Quase igual ao kanji 八, oito.": "Casi igual al kanji 八, ocho.", "Quase igual ao kanji 口, boca.": "Casi igual al kanji 口, boca.", "Quase só aparece como partícula, e mesmo assim é raro.": "Casi solo aparece como partícula, y aun así es rara.", "Não confunde com ケ e タ.": "No lo confundas con ケ y タ.", "cerejeira": "cerezo", "gato": "gato", "cachorro": "perro", "montanha": "montaña", "água": "agua", "céu": "cielo", "flor": "flor", "amigo": "amigo", "obrigado": "gracias", "dinheiro": "dinero", "trem": "tren", "trabalho": "trabajo", "mar": "mar", "noite": "noche", "ovo": "huevo", "arroz, refeição": "arroz, comida", "carro": "coche", "chuva": "lluvia", "estrela": "estrella", "sentimento": "sentimiento", "sorvete": "helado", "faca": "cuchillo", "tênis": "tenis", "hotel": "hotel", "tomate": "tomate", "câmera": "cámara", "anotação": "nota", "anime": "anime", "gravata": "corbata", "salada": "ensalada", "melão": "melón", "limão": "limón", "leite": "leche", "mangá": "manga", "presunto": "jamón", "caneta": "bolígrafo", "pão": "pan", "televisão": "televisión", "ônibus": "autobús", "rádio": "radio", "celular": "celular", "computador": "computadora", "ar-condicionado": "aire acondicionado", "omurice": "omurice", "café": "café", "videogame": "videojuego", "bolo": "pastel", "táxi": "taxi", "caderno": "cuaderno", "curry": "curry", "queijo": "queso", "robô": "robot", "bateria": "batería", "baixo": "bajo", "Como se lê? Uma chance só, e amanhã tem outra.": "¿Cómo se lee? Solo un intento, y mañana hay otra.", "Acertou!": "¡Correcto!", "Não foi dessa vez.": "Esta vez no.", "Significa <b>{0}</b>. Amanhã tem outra.": "Significa <b>{0}</b>. Mañana hay otra.", "🔊 Ouvir": "🔊 Escuchar", "🔊 Ouvir de novo": "🔊 Escuchar otra vez", "ainda não": "todavía no", "Palavra do dia {0}": "Palabra del día {0}", "Copiado ✓": "Copiado ✓", "Seleciona e copia": "Selecciona y copia", "Copiar resultado": "Copiar resultado", "{0} de 14": "{0} de 14", "Treinar de novo": "Entrenar otra vez", "Treinar 5 min": "Entrenar 5 min", "Hoje: lição {0} de katakana ({1}) e um pouco de hiragana.": "Hoy: lección {0} de katakana ({1}) y un poco de hiragana.", "Hoje: revisão misturada, puxando pelo que você mais erra.": "Hoy: repaso mixto, centrado en lo que más fallas.", "Hiragana · revisão": "Hiragana · repaso", "{0} de {1} dominados": "{0} de {1} dominados", "Você já sabe, então ele entra em todo treino puxando pelo que você mais erra. Os dourados com 済 estão dominados.": "Ya lo sabes, así que entra en cada sesión, centrado en lo que más fallas. Los dorados con 済 están dominados.", "{0} de {1} linhas liberadas": "{0} de {1} filas desbloqueadas", "Todas as linhas liberadas. Agora katakana também é revisão, com combinados, ッ e vogais longas.": "Todas las filas desbloqueadas. Ahora el katakana también es repaso, con combinadas, ッ y vocales largas.", "A próxima lição traz a linha {0}.": "La próxima lección trae la fila {0}.", "Pra liberar a linha {0}, acerta cada caractere da linha {1} pelo menos 3 vezes. Os treinos vão puxando por eles.": "Para desbloquear la fila {0}, acierta cada carácter de la fila {1} al menos 3 veces. Las sesiones los irán sacando.", "Katakana do zero": "Katakana desde cero", "{0} de {1} linhas": "{0} de {1} filas", "Libera quando você terminar as 11 linhas dos básicos.": "Se desbloquea cuando termines las 11 filas básicas.", "Lição {0} · novo {1} de {2}": "Lección {0} · nueva {1} de {2}", "leitura": "lectura", "em hiragana": "en hiragana", "Olha, ouve e compara com o hiragana.": "Mira, escucha y compara con el hiragana.", "Começar o quiz": "Empezar el quiz", "Próximo": "Siguiente", "Como se lê?": "¿Cómo se lee?", "Qual é este som?": "¿Cuál es este sonido?", "Qual é o katakana deste hiragana?": "¿Qué katakana corresponde a este hiragana?", "O que você ouviu?": "¿Qué escuchaste?", "Verificar": "Comprobar", "Isso!": "¡Eso!", "Era": "Era", "Ele volta no fim do treino.": "Vuelve al final de la sesión.", "Lição {0} feita": "Lección {0} hecha", "Treino de hoje feito": "Sesión de hoy hecha", "Linha nova liberada": "Fila nueva desbloqueada", "Pra revisar, vão aparecer mais": "Para repasar, aparecerán más", "Sem erro nenhum. Os próximos treinos puxam outros caracteres.": "Ningún error. Las próximas sesiones traerán otros caracteres.", "de {0}": "de {0}", "Dia marcado ✓": "Día marcado ✓", "Fechar": "Cerrar", "Lição": "Lección", "Áudios": "Audios", "Nenhum zip ainda": "Ningún zip todavía", "Carrega o zip com os áudios do Kumon (tipo o 2A.zip). Fica guardado neste aparelho, então é só uma vez.": "Carga el zip con los audios de Kumon (como 2A.zip). Queda guardado en este dispositivo, así que es solo una vez.", "Carregar zip": "Cargar zip", "{0} áudios": "{0} audios", "Unidade {0} · {1}": "Unidad {0} · {1}", "Bloquinhos ": "Cuadernillos ", "{0} de {1} feitos": "{0} de {1} hechos", "Tirar {0}": "Quitar {0}", "COMEÇAR": "EMPEZAR", "Bloquinho {0}": "Cuadernillo {0}", ", feito": ", hecho", "Adicionar zip": "Añadir zip", "Cada zip novo vira uma unidade nova aqui.": "Cada zip nuevo se vuelve una unidad nueva aquí.", "Não consegui carregar o leitor de zip. Confere a internet e recarrega a página.": "No pude cargar el lector de zip. Revisa la conexión y recarga la página.", "Abrindo o zip... pode levar alguns segundos.": "Abriendo el zip... puede tardar unos segundos.", "Não achei áudio nesse zip.": "No encontré audio en este zip.", "Não consegui usar: {0}": "No pude usar: {0}", "Tirar {0} da trilha? O que você já fez continua marcado se carregar de novo.": "¿Quitar {0} del camino? Lo que ya hiciste sigue marcado si lo cargas de nuevo.", "Abrindo seus áudios...": "Abriendo tus audios...", "Abrindo o zip...": "Abriendo el zip...", "{0}% feito": "{0}% hecho", "{0} bloquinhos faltando": "faltan {0} cuadernillos", "Bloquinho {0} de {1}": "Cuadernillo {0} de {1}", "Não consegui abrir esse áudio.": "No pude abrir este audio.", "Carregando o áudio...": "Cargando el audio...", "2 de 3": "2 de 3", "Agora faz as 5 páginas": "Ahora haz las 5 páginas", "Começou às {0}": "Empezó a las {0}", "Terminei as páginas": "Terminé las páginas", "Bloquinho completo": "Cuadernillo completo", "Feito! 🎉": "¡Hecho! 🎉", "começou": "empezó", "terminou": "terminó", "no total": "en total", "Antes das páginas": "Antes de las páginas", "Depois das páginas": "Después de las páginas", "Ouça {0} vezes": "Escucha {0} veces", "Todos os bloquinhos deste zip estão feitos. 🎉": "Todos los cuadernillos de este zip están hechos. 🎉", "Kana diário": "Kana diario", "Treino de hoje": "Sesión de hoy", "Últimos 14 dias": "Últimos 14 días", "Palavra do dia": "Palabra del día", "Resultado de hoje": "Resultado de hoy", "Treino": "Sesión", "Palavra": "Palabra", "Toca num caractere pra ouvir.": "Toca un carácter para escucharlo.", "Início": "Inicio", "Tabela": "Tabla", "Do começo": "Desde el inicio", "Pular etapa": "Saltar paso", "Dias seguidos": "Racha de días", "Dias dos últimos 7": "Días de los últimos 7", "Kana dominados": "Kana dominados", "Modo escuro": "Modo oscuro", "Modo claro": "Modo claro", "Lista de bloquinhos": "Lista de cuadernillos", "Bloquinho anterior": "Cuadernillo anterior", "Próximo bloquinho": "Siguiente cuadernillo", "Posição do áudio": "Posición del audio", "Voltar 10 segundos": "Atrás 10 segundos", "Avançar 10 segundos": "Adelante 10 segundos", "Tocar": "Reproducir", "Pausar": "Pausa", "Velocidade": "Velocidad", "Ouvir do começo": "Escuchar desde el inicio", "Sair do treino": "Salir de la sesión", "Navegação": "Navegación", "Áudio do Kumon": "Audio de Kumon", "Hiragana": "Hiragana", "Katakana": "Katakana"}};
+function T(k,...a){let v=(LG!=="pt"&&I18N[LG][k])||k;a.forEach((x,i)=>{v=v.split("{"+i+"}").join(x)});return v}
+document.documentElement.lang=LOC;
+(function tr(){if(LG==="pt")return;const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const ns=[];while(tw.nextNode())ns.push(tw.currentNode);
+ ns.forEach(n=>{if(n.parentNode&&/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName))return;const t=n.nodeValue.trim();if(t&&I18N[LG][t])n.nodeValue=n.nodeValue.replace(t,I18N[LG][t])});
+ document.querySelectorAll("[aria-label],[title]").forEach(e=>{["aria-label","title"].forEach(at=>{const v=e.getAttribute(at);if(v&&I18N[LG][v])e.setAttribute(at,I18N[LG][v])})});
+ document.title=T("Kana diário")})();
+
 {
 const $=i=>document.getElementById(i);
 const kata=s=>[...s].map(c=>{const n=c.codePointAt(0);return n>=0x3041&&n<=0x3096?String.fromCodePoint(n+0x60):c}).join("");
@@ -328,8 +397,8 @@ const LONGH=[["ああ","aa"],["いい","ii"],["うう","uu"],["ええ","ee"],["�
 const LONGK=[["アー","aa"],["イー","ii"],["ウー","uu"],["エー","ee"],["オー","oo"]];
 const conv=a=>a.map(x=>x&&[kata(x[0]),x[1]]);
 const SECS={
- h:[["base","Básicos","Os 46 do gojūon.",5,BASE],["dak","Com dakuten","Os dois risquinhos (゛) e a bolinha (゜) mudam o som.",5,DAK],["yo","Combinados","Caractere + ゃ ゅ ょ pequeno vira uma sílaba só.",3,YO],["tsu","っ pequeno","Dobra a consoante que vem depois.",4,TSU],["long","Vogais longas","Segura a vogal por mais tempo.",5,LONGH]],
- k:[["base","Básicos","Os 46 do gojūon, uma linha por lição.",5,conv(BASE)],["dak","Com dakuten","Os mesmos sinais do hiragana: ゛ e ゜.",5,conv(DAK)],["yo","Combinados","Caractere + ャ ュ ョ pequeno vira uma sílaba só.",3,conv(YO)],["tsu","ッ pequeno","Dobra a consoante que vem depois.",4,conv(TSU)],["long","Vogais longas","Em katakana, o traço ー alonga a vogal.",5,LONGK]]
+ h:[["base",T("Básicos"),T("Os 46 do gojūon."),5,BASE],["dak",T("Com dakuten"),T("Os dois risquinhos (゛) e a bolinha (゜) mudam o som."),5,DAK],["yo",T("Combinados"),T("Caractere + ゃ ゅ ょ pequeno vira uma sílaba só."),3,YO],["tsu",T("っ pequeno"),T("Dobra a consoante que vem depois."),4,TSU],["long",T("Vogais longas"),T("Segura a vogal por mais tempo."),5,LONGH]],
+ k:[["base",T("Básicos"),T("Os 46 do gojūon, uma linha por lição."),5,conv(BASE)],["dak",T("Com dakuten"),T("Os mesmos sinais do hiragana: ゛ e ゜."),5,conv(DAK)],["yo",T("Combinados"),T("Caractere + ャ ュ ョ pequeno vira uma sílaba só."),3,conv(YO)],["tsu",T("ッ pequeno"),T("Dobra a consoante que vem depois."),4,conv(TSU)],["long",T("Vogais longas"),T("Em katakana, o traço ー alonga a vogal."),5,LONGK]]
 };
 const TIP={"シ":"Os dois tracinhos ficam quase deitados e o último traço sobe de baixo. Não confunde com ツ.","ツ":"Os dois tracinhos ficam em pé e o último traço desce de cima. Não confunde com シ.","ソ":"O traço longo desce de cima. Não confunde com ン.","ン":"O traço longo sobe de baixo. Não confunde com ソ.","カ":"Igual ao kanji 力, força.","ニ":"Igual ao kanji 二, dois.","エ":"Igual ao kanji 工.","ハ":"Quase igual ao kanji 八, oito.","ロ":"Quase igual ao kanji 口, boca.","ヲ":"Quase só aparece como partícula, e mesmo assim é raro.","ク":"Não confunde com ケ e タ."};
 const KEY="kana-diario";let S={sc:{},days:{},tab:"h",kun:0};
@@ -361,8 +430,8 @@ function today(){
 function streak(){const D=864e5,now=Date.now(),td=!!S.days[dk(now)];let st=0;for(let k=td?0:1;k<3650;k++){if(S.days[dk(now-k*D)])st++;else break}return st}
 function drawWord(){
  const d=today(),w=WORDS.find(x=>x[0]===d.w)||WORDS[0];$("wdw").textContent=w[0];
- $("wdb").innerHTML=d.ok==null?`<p class="wdq">Como se lê? Uma chance só, e amanhã tem outra.</p><div class="wdo">${d.o.map(r=>`<button data-w="${r}">${r}</button>`).join("")}</div>`
-  :`<div class="wdm ${d.ok?"ok":"no"}">${d.ok?"Acertou!":"Não foi dessa vez."} ${w[1]}</div><p>Significa <b>${w[2]}</b>. Amanhã tem outra.</p><div class="wdo" style="grid-template-columns:auto"><button id="wsay">🔊 Ouvir</button></div>`;
+ $("wdb").innerHTML=d.ok==null?`<p class="wdq">${T("Como se lê? Uma chance só, e amanhã tem outra.")}</p><div class="wdo">${d.o.map(r=>`<button data-w="${r}">${r}</button>`).join("")}</div>`
+  :`<div class="wdm ${d.ok?"ok":"no"}">${d.ok?T("Acertou!"):T("Não foi dessa vez.")} ${w[1]}</div><p>${T("Significa <b>{0}</b>. Amanhã tem outra.",T(w[2]))}</p><div class="wdo" style="grid-template-columns:auto"><button id="wsay">${T("🔊 Ouvir")}</button></div>`;
  if(d.ok!=null)$("wsay").onclick=()=>say(w[0]);
 }
 $("wdb").addEventListener("click",e=>{const b=e.target.closest("[data-w]");if(!b)return;const d=today(),w=WORDS.find(x=>x[0]===d.w);d.ok=b.dataset.w===w[1];save();say(w[0]);drawWord();drawShare()});
@@ -373,31 +442,31 @@ function drawShare(){
  const dt=new Date(now),st=streak(),marks=res?[...res].filter(c=>c==="🟩"||c==="🟥"):[],les=res&&res.startsWith("Lição")?res.split(" ").slice(0,2).join(" "):"";
  const wd=!d||d.ok==null?"":d.ok?"🟩":"🟥";
  $("shf").textContent=st?`🔥 ${st} dia${st>1?"s":""}`:"";
- $("shq").innerHTML=marks.length?marks.map(c=>`<i class="${c==="🟥"?"x":""}"></i>`).join(""):`<span style="font-weight:500">ainda não</span>`;
- $("shw").innerHTML=wd?`<i class="${wd==="🟥"?"x":""}"></i>`:`<span style="font-weight:500">ainda não</span>`;
- shareTxt=`Kana diário ${String(dt.getDate()).padStart(2,"0")}/${String(dt.getMonth()+1).padStart(2,"0")}${st?` · 🔥 ${st}`:""}${les?`\n${les}`:""}${marks.length?`\n${marks.join("")}`:""}${wd?`\nPalavra do dia ${wd}`:""}`;
+ $("shq").innerHTML=marks.length?marks.map(c=>`<i class="${c==="🟥"?"x":""}"></i>`).join(""):`<span style="font-weight:500">${T("ainda não")}</span>`;
+ $("shw").innerHTML=wd?`<i class="${wd==="🟥"?"x":""}"></i>`:`<span style="font-weight:500">${T("ainda não")}</span>`;
+ shareTxt=`${T("Kana diário")} ${dt.toLocaleDateString(LOC,{day:"2-digit",month:"2-digit"})}${st?` · 🔥 ${st}`:""}${les?`\n${les.replace("Lição",T("Lição"))}`:""}${marks.length?`\n${marks.join("")}`:""}${wd?`\n${T("Palavra do dia {0}",wd)}`:""}`;
  $("shr").hidden=false;
 }
-$("shrb").onclick=async()=>{try{await navigator.clipboard.writeText(shareTxt);$("shrb").textContent="Copiado ✓"}catch(e){$("shrb").textContent="Seleciona e copia"}setTimeout(()=>$("shrb").textContent="Copiar resultado",2000)};
+$("shrb").onclick=async()=>{try{await navigator.clipboard.writeText(shareTxt);$("shrb").textContent=T("Copiado ✓")}catch(e){$("shrb").textContent=T("Seleciona e copia")}setTimeout(()=>$("shrb").textContent=T("Copiar resultado"),2000)};
 function drawTop(){
  const D=864e5,now=Date.now(),td=!!S.days[dk(now)],st=streak();
  let w=0;for(let k=0;k<7;k++)if(S.days[dk(now-k*D)])w++;
  $("st").textContent=st;$("sw").textContent=w;$("sm").textContent=Object.values(S.sc).filter(v=>v>=MAX).length;
  $("days").innerHTML=Array.from({length:14},(_,j)=>`<i class="${S.days[dk(now-(13-j)*D)]?"on":""}${j===13?" td":""}"></i>`).join("");
- $("seal").textContent=S.tab==="k"?"ア":"あ";{$("hsym").textContent=(typeof needLesson==="function"&&needLesson())?"ア":"あ";let c=0;for(let k=0;k<14;k++)if(S.days[dk(now-k*D)])c++;$("dtx").textContent=c+" de 14";}
- $("go").textContent=td?"Treinar de novo":"Treinar 5 min";
- $("gonote").innerHTML=needLesson()?`Hoje: lição ${(S.kun|0)+1} de katakana (<span class="jp">${rowOf(S.kun|0).map(x=>x.k).join(" ")}</span>) e um pouco de hiragana.`:"Hoje: revisão misturada, puxando pelo que você mais erra.";
+ $("seal").textContent=S.tab==="k"?"ア":"あ";{$("hsym").textContent=(typeof needLesson==="function"&&needLesson())?"ア":"あ";let c=0;for(let k=0;k<14;k++)if(S.days[dk(now-k*D)])c++;$("dtx").textContent=T("{0} de 14",c);}
+ $("go").textContent=td?T("Treinar de novo"):T("Treinar 5 min");
+ $("gonote").innerHTML=needLesson()?T("Hoje: lição {0} de katakana ({1}) e um pouco de hiragana.",(S.kun|0)+1,`<span class="jp">${rowOf(S.kun|0).map(x=>x.k).join(" ")}</span>`):T("Hoje: revisão misturada, puxando pelo que você mais erra.");
 }
 const HEADS=["ア","カ","サ","タ","ナ","ハ","マ","ヤ","ラ","ワ","ン"];
 function banner(){
  if(S.tab==="h"){const m=items("h").filter(x=>(S.sc[id("h",x.k)]||0)>=MAX).length,t=items("h").length;
-  return`<div class="ban h"><div class="bt"><h3>Hiragana · revisão</h3><span class="pill">${m} de ${t} dominados</span></div><p>Você já sabe, então ele entra em todo treino puxando pelo que você mais erra. Os dourados com 済 estão dominados.</p></div>`}
+  return`<div class="ban h"><div class="bt"><h3>${T("Hiragana · revisão")}</h3><span class="pill">${T("{0} de {1} dominados",m,t)}</span></div><p>${T("Você já sabe, então ele entra em todo treino puxando pelo que você mais erra. Os dourados com 済 estão dominados.")}</p></div>`}
  const n=S.kun|0;
- const rws=`<div class="rws" aria-label="${n} de ${ROWS} linhas liberadas">${HEADS.map((c,i)=>`<span class="${i<n?"on":i===n&&needLesson()?"nx":""}">${c}</span>`).join("")}</div>`;
- const msg=n>=ROWS?"Todas as linhas liberadas. Agora katakana também é revisão, com combinados, ッ e vogais longas."
-  :needLesson()?`A próxima lição traz a linha <span class="jp" style="color:var(--ink);font-size:18px">${rowOf(n).map(x=>x.k).join(" ")}</span>.`
-  :`Pra liberar a linha ${HEADS[n]}, acerta cada caractere da linha ${HEADS[n-1]} pelo menos 3 vezes. Os treinos vão puxando por eles.`;
- return`<div class="ban k"><div class="bt"><h3>Katakana do zero</h3><span class="pill">${n} de ${ROWS} linhas</span></div>${rws}<p>${msg}</p></div>`;
+ const rws=`<div class="rws" aria-label="${T("{0} de {1} linhas liberadas",n,ROWS)}">${HEADS.map((c,i)=>`<span class="${i<n?"on":i===n&&needLesson()?"nx":""}">${c}</span>`).join("")}</div>`;
+ const msg=n>=ROWS?T("Todas as linhas liberadas. Agora katakana também é revisão, com combinados, ッ e vogais longas.")
+  :needLesson()?T("A próxima lição traz a linha {0}.",`<span class="jp" style="color:var(--ink);font-size:18px">${rowOf(n).map(x=>x.k).join(" ")}</span>`)
+  :T("Pra liberar a linha {0}, acerta cada caractere da linha {1} pelo menos 3 vezes. Os treinos vão puxando por eles.",HEADS[n],HEADS[n-1]);
+ return`<div class="ban k"><div class="bt"><h3>${T("Katakana do zero")}</h3><span class="pill">${T("{0} de {1} linhas",n,ROWS)}</span></div>${rws}<p>${msg}</p></div>`;
 }
 function drawBoard(){
  const t=S.tab;$("th").setAttribute("aria-selected",t==="h");$("tk").setAttribute("aria-selected",t==="k");
@@ -406,7 +475,7 @@ function drawBoard(){
   const cells=arr.map((x,i)=>{if(!x)return`<div class="k e"></div>`;const it={t,k:x[0],r:x[1],s:sid,row:Math.floor(i/5)};
    if(locked(it))return`<div class="k lk" aria-label="Bloqueado"><span class="c">${x[0]}</span><span class="r">?</span></div>`;
    const v=S.sc[id(t,x[0])]||0;return`<button class="k${v>=MAX?" m":""}" data-k="${x[0]}" aria-label="${x[0]} ${x[1]}"><span class="c">${x[0]}</span><span class="r">${x[1]}</span><span class="b"><i style="width:${v/MAX*100}%"></i></span></button>`}).join("");
-  return`<section class="sec${off?" off":""}"><div class="sh"><div><h2>${n}</h2><p>${off?"Libera quando você terminar as 11 linhas dos básicos.":d}</p></div></div><div class="grid" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${cells}</div></section>`}).join("");
+  return`<section class="sec${off?" off":""}"><div class="sh"><div><h2>${n}</h2><p>${off?T("Libera quando você terminar as 11 linhas dos básicos."):d}</p></div></div><div class="grid" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${cells}</div></section>`}).join("");
 }
 $("th").onclick=()=>{S.tab="h";save();drawTop();drawBoard()};$("tk").onclick=()=>{S.tab="k";save();drawTop();drawBoard()};
 $("board").addEventListener("click",e=>{const k=e.target.closest("[data-k]");if(k)say(k.dataset.k)});
@@ -435,9 +504,9 @@ function lesson(){
 function intro(){
  const x=L.intro[L.ii],last=L.ii===L.intro.length-1;
  $("lp").style.width=(L.ii/L.intro.length*30)+"%";
- $("lb").innerHTML=`<span class="tag">Lição ${L.lesson} · novo ${L.ii+1} de ${L.intro.length}</span><div class="sq"><span>${x.k}</span></div><div class="intro"><div><b>${x.r}</b>leitura</div><div><b class="jp">${hira(x.k)}</b>em hiragana</div></div>${TIP[x.k]?`<p class="tipx">${TIP[x.k]}</p>`:""}<button class="say" id="again">🔊 Ouvir</button>`;
+ $("lb").innerHTML=`<span class="tag">${T("Lição {0} · novo {1} de {2}",L.lesson,L.ii+1,L.intro.length)}</span><div class="sq"><span>${x.k}</span></div><div class="intro"><div><b>${x.r}</b>${T("leitura")}</div><div><b class="jp">${hira(x.k)}</b>${T("em hiragana")}</div></div>${TIP[x.k]?`<p class="tipx">${T(TIP[x.k])}</p>`:""}<button class="say" id="again">${T("🔊 Ouvir")}</button>`;
  $("again").onclick=()=>say(x.k);say(x.k);
- $("lf").className="lf";$("fb").textContent="Olha, ouve e compara com o hiragana.";$("lnext").textContent=last?"Começar o quiz":"Próximo";$("lnext").disabled=false;
+ $("lf").className="lf";$("fb").textContent=T("Olha, ouve e compara com o hiragana.");$("lnext").textContent=last?T("Começar o quiz"):T("Próximo");$("lnext").disabled=false;
 }
 function beginQuiz(){
  S.kun=Math.max(S.kun|0,L.row+1);save();
@@ -456,13 +525,13 @@ function q(){
  const c=L.qs[L.i],x=c.x;L.ans=null;L.checked=false;L.cur=opts(x);
  const base=L.lesson?30:0;$("lp").style.width=(base+L.i/L.qs.length*(100-base))+"%";
  const jp=c.ty!=="k2r";
- const head=c.ty==="k2r"?`<div class="q">Como se lê?</div><div class="sq"><span>${x.k}</span></div>`
-  :c.ty==="r2k"?`<div class="q">Qual é este som?</div><div class="sq rm"><span>${x.r}</span></div>`
-  :c.ty==="h2k"?`<div class="q">Qual é o katakana deste hiragana?</div><div class="sq"><span>${hira(x.k)}</span></div>`
-  :`<div class="q">O que você ouviu?</div><button class="say" id="again">🔊 Ouvir de novo</button>`;
+ const head=c.ty==="k2r"?`<div class="q">${T("Como se lê?")}</div><div class="sq"><span>${x.k}</span></div>`
+  :c.ty==="r2k"?`<div class="q">${T("Qual é este som?")}</div><div class="sq rm"><span>${x.r}</span></div>`
+  :c.ty==="h2k"?`<div class="q">${T("Qual é o katakana deste hiragana?")}</div><div class="sq"><span>${hira(x.k)}</span></div>`
+  :`<div class="q">${T("O que você ouviu?")}</div><button class="say" id="again">${T("🔊 Ouvir de novo")}</button>`;
  $("lb").innerHTML=head+`<div class="opts">${L.cur.map((y,i)=>`<button class="${jp?"j":""}" data-o="${i}">${jp?y.k:y.r}</button>`).join("")}</div>`;
  if(c.ty==="ear"){say(x.k);$("again").onclick=()=>say(x.k)}
- $("lf").className="lf";$("fb").innerHTML="";$("lnext").textContent="Verificar";$("lnext").disabled=true;
+ $("lf").className="lf";$("fb").innerHTML="";$("lnext").textContent=T("Verificar");$("lnext").disabled=true;
 }
 $("lb").addEventListener("click",e=>{const b=e.target.closest("[data-o]");if(!b||!L||L.phase!=="quiz"||L.checked)return;L.ans=+b.dataset.o;$("lb").querySelectorAll("[data-o]").forEach(z=>z.classList.toggle("sel",z===b));$("lnext").disabled=false});
 $("lnext").onclick=()=>{
@@ -474,19 +543,19 @@ $("lnext").onclick=()=>{
   $("lb").querySelectorAll("[data-o]").forEach((z,i)=>{z.classList.remove("sel");if(L.cur[i]===x)z.classList.add("ok");else if(i===L.ans)z.classList.add("no")});
   (L.marks=L.marks||[]).push(good?"🟩":"🟥");
   if(good)L.ok++;else{L.miss.push(x);if(L.qs.length<16)L.qs.push({x,ty:"k2r"})}
-  $("lf").className="lf "+(good?"ok":"no");$("fb").innerHTML=good?`Isso! <span class="jp">${x.k}</span> = ${x.r}`:`Era <span class="jp">${x.k}</span> = ${x.r}<small>Ele volta no fim do treino.</small>`;
+  $("lf").className="lf "+(good?"ok":"no");$("fb").innerHTML=good?`${T("Isso!")} <span class="jp">${x.k}</span> = ${x.r}`:`${T("Era")} <span class="jp">${x.k}</span> = ${x.r}<small>${T("Ele volta no fim do treino.")}</small>`;
   say(x.k);L.checked=true;$("lnext").textContent="Continuar";return}
  L.i++;if(L.i<L.qs.length)q();else finish();
 };
 function finish(){
  L.phase="done";const dkey=dk(Date.now());S.days[dkey]=1;S.res=S.res||{};if(!S.res[dkey])S.res[dkey]=(L.lesson?`Lição ${L.lesson} `:"")+(L.marks||[]).join("");save();drawShare();clearInterval(tid);$("lp").style.width="100%";
  const tot=L.qs.length,miss=[...new Map(L.miss.map(x=>[x.k,x])).values()];
- const title=L.lesson?`Lição ${L.lesson} feita`:"Treino de hoje feito";
+ const title=L.lesson?T("Lição {0} feita",L.lesson):T("Treino de hoje feito");
  const tile=x=>`<div><b>${x.k}</b><small>${x.r}</small></div>`;
- const nw=L.lesson?`<div class="blk"><h3>Linha nova liberada</h3><div class="tiles new">${L.intro.map(tile).join("")}</div></div>`:"";
- const rv=miss.length?`<div class="blk"><h3>Pra revisar, vão aparecer mais</h3><div class="tiles bad">${miss.map(tile).join("")}</div></div>`:`<p style="color:var(--mute);margin:0">Sem erro nenhum. Os próximos treinos puxam outros caracteres.</p>`;
- $("lb").innerHTML=`<div class="end"><div class="stamp"><b>${L.ok}</b><span>de ${tot}</span></div><h2>${title}</h2><div class="sqs big">${(L.marks||[]).map(c=>`<i class="${c==="🟥"?"x":""}"></i>`).join("")}</div>${nw}${rv}</div>`;
- $("lf").className="lf ok";$("fb").textContent="Dia marcado ✓";$("lnext").textContent="Fechar";$("lnext").disabled=false;
+ const nw=L.lesson?`<div class="blk"><h3>${T("Linha nova liberada")}</h3><div class="tiles new">${L.intro.map(tile).join("")}</div></div>`:"";
+ const rv=miss.length?`<div class="blk"><h3>${T("Pra revisar, vão aparecer mais")}</h3><div class="tiles bad">${miss.map(tile).join("")}</div></div>`:`<p style="color:var(--mute);margin:0">${T("Sem erro nenhum. Os próximos treinos puxam outros caracteres.")}</p>`;
+ $("lb").innerHTML=`<div class="end"><div class="stamp"><b>${L.ok}</b><span>${T("de {0}",tot)}</span></div><h2>${title}</h2><div class="sqs big">${(L.marks||[]).map(c=>`<i class="${c==="🟥"?"x":""}"></i>`).join("")}</div>${nw}${rv}</div>`;
+ $("lf").className="lf ok";$("fb").textContent=T("Dia marcado ✓");$("lnext").textContent=T("Fechar");$("lnext").disabled=false;
  drawTop();drawBoard();
 }
 function close(){$("ls").classList.remove("on");document.body.style.overflow="";clearInterval(tid);L=null;drawTop();drawBoard()}
@@ -495,7 +564,7 @@ $("go").onclick=()=>start();
 addEventListener("keydown",e=>{if(!L)return;if(e.key==="Escape")close();else if(/^[1-4]$/.test(e.key)&&L.phase==="quiz"&&!L.checked){const b=$("lb").querySelector(`[data-o="${+e.key-1}"]`);b&&b.click()}else if(e.key==="Enter"&&!$("lnext").disabled)$("lnext").click()});
 addEventListener("claude:export",e=>e.detail.setRows("#board",items("h",null,true).concat(items("k",null,true)).map(x=>({"Escrita":x.t==="h"?"Hiragana":"Katakana","Caractere":x.k,"Leitura":x.r,"Domínio":(S.sc[id(x.t,x.k)]||0)+"/"+MAX,"Liberado":locked(x)?"Não":"Sim"}))));
 /* ---------- Áudios do Kumon ---------- */
-const hm=t=>new Date(t).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+const hm=t=>new Date(t).toLocaleTimeString(LOC,{hour:"2-digit",minute:"2-digit"});
 const mmss=x=>{x=Math.max(0,Math.floor(x||0));return Math.floor(x/60)+":"+String(x%60).padStart(2,"0")};
 const idbOpen=()=>new Promise((res,rej)=>{const r=indexedDB.open("kana-kumon",1);r.onupgradeneeded=()=>r.result.createObjectStore("z");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
 async function idbSet(v,k="cur"){const d=await idbOpen();return new Promise((res,rej)=>{const t=d.transaction("z","readwrite");v===undefined?t.objectStore("z").delete(k):t.objectStore("z").put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})}
@@ -509,16 +578,16 @@ const klabel=n=>{const b=n.split("/").pop().replace(/\.[^.]+$/,"");const m=b.mat
 const knext=()=>{const done=KFILES.filter(f=>S.kd[f.name]);const last=done.length?Math.max(...done.map(f=>KFILES.indexOf(f))):-1;return KFILES.slice(last+1).find(f=>!S.kd[f.name])||KFILES.find(f=>!S.kd[f.name])||null};
 function drawKz(state,msg){
  const b=$("kzb");
- if(state==="none"){b.innerHTML=`<div class="ub"><div class="ubt"><small>Áudios</small><b>Nenhum zip ainda</b></div></div><div class="kempty"><div class="pn cur"><span><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></div><p>Carrega o zip com os áudios do Kumon (tipo o 2A.zip). Fica guardado neste aparelho, então é só uma vez.</p><button class="pri" id="kzl">Carregar zip</button></div>`;$("kzl").onclick=()=>$("kzf").click();return}
- if(state==="busy"){b.innerHTML=`<div class="ub"><div class="ubt"><small>Áudios</small><b>${msg||"Abrindo o zip..."}</b></div></div>`;return}
+ if(state==="none"){b.innerHTML=`<div class="ub"><div class="ubt"><small>${T("Áudios")}</small><b>${T("Nenhum zip ainda")}</b></div></div><div class="kempty"><div class="pn cur"><span><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></div><p>${T("Carrega o zip com os áudios do Kumon (tipo o 2A.zip). Fica guardado neste aparelho, então é só uma vez.")}</p><button class="pri" id="kzl">${T("Carregar zip")}</button></div>`;$("kzl").onclick=()=>$("kzf").click();return}
+ if(state==="busy"){b.innerHTML=`<div class="ub"><div class="ubt"><small>${T("Áudios")}</small><b>${msg||T("Abrindo o zip...")}</b></div></div>`;return}
  const nx=knext(),lab=f=>klabel(f.name).split(" · ");
  const OFF=[0,-1,-2,-1,0,1,2,1],X=52;
  const ck='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',hp='<svg viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg>',st='<svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>';
  b.innerHTML=UNITS.map((u,ui)=>{const F=u.files,done=F.filter(f=>S.kd[f.name]).length,first=lab(F[0]),last=lab(F[F.length-1]);
-  const lvl=first.length>1?first[0]:u.title,rng=first.length>1?`${first[1].split("–")[0]}–${(last[1]||"").split("–").pop()}`:`${F.length} áudios`;
-  return `<section class="unit"><div class="ub"><div class="ubt"><small>Unidade ${ui+1} · ${esc(lvl)}</small><b>${first.length>1?"Bloquinhos ":""}${esc(rng)}</b><div class="ubp"><i style="width:${done/F.length*100}%"></i></div><em>${done} de ${F.length} feitos</em></div><button class="ubx" data-kdel="${esc(u.id)}" aria-label="Tirar ${esc(u.title)}"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button></div>
-  <div class="path">${F.map((f,i)=>{const d=S.kd[f.name],c=nx&&nx.name===f.name,l=lab(f);return `<div class="pr" style="--x:${OFF[i%8]*X}px">${c?`<div class="bub">COMEÇAR</div>`:""}<button class="pn ${d?"dn":c?"cur":"fu"}" data-kf="${esc(f.name)}" aria-label="Bloquinho ${esc(l.join(" "))}${d?", feito":""}"><span>${d?ck:c?hp:st}</span></button><small>${esc(l[l.length-1])}</small></div>`}).join("")}</div></section>`}).join("")+
- `<div class="kadd"><button class="pn add" id="kzt" aria-label="Adicionar zip"><span><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button><b>Adicionar zip</b><small>Cada zip novo vira uma unidade nova aqui.</small></div>`;
+  const lvl=first.length>1?first[0]:u.title,rng=first.length>1?`${first[1].split("–")[0]}–${(last[1]||"").split("–").pop()}`:T("{0} áudios",F.length);
+  return `<section class="unit"><div class="ub"><div class="ubt"><small>${T("Unidade {0} · {1}",ui+1,esc(lvl))}</small><b>${first.length>1?T("Bloquinhos "):""}${esc(rng)}</b><div class="ubp"><i style="width:${done/F.length*100}%"></i></div><em>${T("{0} de {1} feitos",done,F.length)}</em></div><button class="ubx" data-kdel="${esc(u.id)}" aria-label="${T("Tirar {0}",esc(u.title))}"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button></div>
+  <div class="path">${F.map((f,i)=>{const d=S.kd[f.name],c=nx&&nx.name===f.name,l=lab(f);return `<div class="pr" style="--x:${OFF[i%8]*X}px">${c?`<div class="bub">${T("COMEÇAR")}</div>`:""}<button class="pn ${d?"dn":c?"cur":"fu"}" data-kf="${esc(f.name)}" aria-label="${T("Bloquinho {0}",esc(l.join(" ")))}${d?T(", feito"):""}"><span>${d?ck:c?hp:st}</span></button><small>${esc(l[l.length-1])}</small></div>`}).join("")}</div></section>`}).join("")+
+ `<div class="kadd"><button class="pn add" id="kzt" aria-label="${T("Adicionar zip")}"><span><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button><b>${T("Adicionar zip")}</b><small>${T("Cada zip novo vira uma unidade nova aqui.")}</small></div>`;
  $("kzt").onclick=()=>$("kzf").click();
 }
 function esc(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -529,8 +598,8 @@ async function loadUnit(blob,id,title){
 }
 async function saveIndex(){try{await idbSet(UNITS.map(u=>({id:u.id,title:u.title})),"units")}catch(e){}}
 async function addZips(list){
- if(!window.JSZip){drawKz("busy","Não consegui carregar o leitor de zip. Confere a internet e recarrega a página.");return}
- drawKz("busy","Abrindo o zip... pode levar alguns segundos.");
+ if(!window.JSZip){drawKz("busy",T("Não consegui carregar o leitor de zip. Confere a internet e recarrega a página."));return}
+ drawKz("busy",T("Abrindo o zip... pode levar alguns segundos."));
  const bad=[];
  for(const file of list){
   try{const title=ntitle(file.name),id="u"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -540,13 +609,13 @@ async function addZips(list){
   }catch(e){bad.push(ntitle(file.name))}
  }
  rebuild();await saveIndex();
- if(!UNITS.length){drawKz("busy",bad.length?"Não achei áudio nesse zip.":"");setTimeout(()=>drawKz("none"),2500);return}
- drawKz("ready");if(bad.length)toastK(`Não consegui usar: ${bad.join(", ")}`);
+ if(!UNITS.length){drawKz("busy",bad.length?T("Não achei áudio nesse zip."):"");setTimeout(()=>drawKz("none"),2500);return}
+ drawKz("ready");if(bad.length)toastK(T("Não consegui usar: {0}",bad.join(", ")));
 }
 function toastK(m){const b=$("kzb"),p=document.createElement("p");p.className="pdone";p.textContent=m;b.prepend(p);setTimeout(()=>p.remove(),5000)}
 async function removeUnit(id){
  const u=UNITS.find(x=>x.id===id);if(!u)return;
- if(!confirm(`Tirar ${u.title} da trilha? O que você já fez continua marcado se carregar de novo.`))return;
+ if(!confirm(T("Tirar {0} da trilha? O que você já fez continua marcado se carregar de novo.",u.title)))return;
  UNITS=UNITS.filter(x=>x!==u);rebuild();try{await idbSet(undefined,"u:"+id)}catch(e){}await saveIndex();UNITS.length?drawKz("ready"):drawKz("none");
 }
 async function bootUnits(){
@@ -554,7 +623,7 @@ async function bootUnits(){
  let idx=null;try{idx=await idbGet("units")}catch(e){}
  try{if(!idx){const old=await idbGet("cur");if(old){const id="u0";await idbSet(old,"u:"+id);await idbSet(undefined,"cur");let title="Áudios";try{const z=await JSZip.loadAsync(old);const f=Object.keys(z.files).find(n=>/\.(mp3|m4a|wav|ogg|aac)$/i.test(n));if(f)title=f.split("/").pop().split("_")[0]}catch(e){}idx=[{id,title}];await idbSet(idx,"units")}}}catch(e){}
  if(!idx||!idx.length){drawKz("none");return}
- drawKz("busy","Abrindo seus áudios...");
+ drawKz("busy",T("Abrindo seus áudios..."));
  for(const m of idx){try{const blob=await idbGet("u:"+m.id);if(blob)UNITS.push(await loadUnit(blob,m.id,m.title))}catch(e){}}
  rebuild();UNITS.length?drawKz("ready"):drawKz("none");
 }
@@ -568,8 +637,8 @@ function kStatic(){const KF=G();
  const i=G().findIndex(f=>f.name===K.name),base=kbase(K.name),m=base.match(/^(.+?)_(\d+)-(\d+)$/),done=G().filter(f=>S.kd[f.name]).length;
  $("kcl").textContent=m?m[1]:base;$("kcr").textContent=m?`${m[2]}–${m[3]}`:"";$("ktt").textContent=m?m[1]:base;
  $("kdots").innerHTML=G().map((f,j)=>`<i class="${S.kd[f.name]?"d":""}${j===i?" c":""}"></i>`).join("");
- $("kpct").textContent=`${Math.round(done/G().length*100)}% feito`;$("kleft").textContent=`${G().length-done} bloquinhos faltando`;
- $("kcn").textContent=`Bloquinho ${i+1} de ${G().length}`;$("kpn").textContent=base;
+ $("kpct").textContent=T("{0}% feito",Math.round(done/G().length*100));$("kleft").textContent=T("{0} bloquinhos faltando",G().length-done);
+ $("kcn").textContent=T("Bloquinho {0} de {1}",i+1,G().length);$("kpn").textContent=base;
  $("kprev").disabled=i<=0;$("knext").disabled=i>=G().length-1;
  if(!$("klist").hidden)kList();
 }
@@ -583,19 +652,19 @@ async function kStart(name){
  const f=KFILES.find(x=>x.name===name);if(!f)return;
  A.pause();K={name,step:0,cnt:0,t0:null,tp:null,t1:null,loading:true};
  $("kp").classList.add("on");document.body.style.overflow="hidden";
- const tick=()=>{$("kclock").textContent=new Date().toLocaleTimeString("pt-BR")};tick();clearInterval(kclk);kclk=setInterval(tick,1000);
+ const tick=()=>{$("kclock").textContent=new Date().toLocaleTimeString(LOC,{hour:"2-digit",minute:"2-digit"})};tick();clearInterval(kclk);kclk=setInterval(tick,1000);
  kStatic();kDraw();
  try{const u8=await f.async("uint8array");if(K.name!==name)return;if(kurl)URL.revokeObjectURL(kurl);const ext=(name.split(".").pop()||"").toLowerCase();kurl=URL.createObjectURL(new Blob([u8],{type:{mp3:"audio/mpeg",m4a:"audio/mp4",aac:"audio/aac",wav:"audio/wav",ogg:"audio/ogg"}[ext]||"audio/mpeg"}));A.src=kurl;A.playbackRate=SPD[kspi];K.loading=false;kDraw()}catch(e){K.loading=false;K.err=true;kDraw()}
 }
 const need=()=>K.step===0?3:2;
 function kDraw(){
  if(!K)return;const st=$("kstage"),ctl=$("kctl");
- if(K.loading||K.err){st.innerHTML=`<div class="kbig"><p>${K.err?"Não consegui abrir esse áudio.":"Carregando o áudio..."}</p></div>`;ctl.hidden=true;return}
- if(K.step===1){ctl.hidden=true;st.innerHTML=`<div class="kbig"><small style="color:var(--aiL);font-weight:700">2 de 3</small><h3>Agora faz as 5 páginas</h3><p>Começou às ${hm(K.t0)}</p><button class="pri" id="kpg">Terminei as páginas</button></div>`;$("kpg").onclick=()=>{K.tp=Date.now();K.step=2;K.cnt=0;kDraw()};return}
- if(K.step===3){ctl.hidden=true;const dur=Math.round((K.t1-K.t0)/60000);st.innerHTML=`<div class="kbig"><small style="color:var(--aiL);font-weight:700">Bloquinho completo</small><h3>Feito! 🎉</h3><div class="times"><div><b>${hm(K.t0)}</b>começou</div><div><b>${hm(K.t1)}</b>terminou</div><div><b>${dur} min</b>no total</div></div><button class="pri" id="kpc">Fechar</button></div>`;$("kpc").onclick=kClose;return}
+ if(K.loading||K.err){st.innerHTML=`<div class="kbig"><p>${K.err?T("Não consegui abrir esse áudio."):T("Carregando o áudio...")}</p></div>`;ctl.hidden=true;return}
+ if(K.step===1){ctl.hidden=true;st.innerHTML=`<div class="kbig"><small style="color:var(--aiL);font-weight:700">${T("2 de 3")}</small><h3>${T("Agora faz as 5 páginas")}</h3><p>${T("Começou às {0}",hm(K.t0))}</p><button class="pri" id="kpg">${T("Terminei as páginas")}</button></div>`;$("kpg").onclick=()=>{K.tp=Date.now();K.step=2;K.cnt=0;kDraw()};return}
+ if(K.step===3){ctl.hidden=true;const dur=Math.round((K.t1-K.t0)/60000);st.innerHTML=`<div class="kbig"><small style="color:var(--aiL);font-weight:700">${T("Bloquinho completo")}</small><h3>${T("Feito! 🎉")}</h3><div class="times"><div><b>${hm(K.t0)}</b>${T("começou")}</div><div><b>${hm(K.t1)}</b>${T("terminou")}</div><div><b>${dur} min</b>${T("no total")}</div></div><button class="pri" id="kpc">${T("Fechar")}</button></div>`;$("kpc").onclick=kClose;return}
  ctl.hidden=false;const n=need(),playing=!A.paused;
- st.innerHTML=`<div class="kst"><span>${K.step===0?"1 de 3 · Antes das páginas":"3 de 3 · Depois das páginas"}</span><div class="ears">${Array.from({length:n},(_,i)=>`<i class="${i<K.cnt?"on":i===K.cnt&&playing?"now":""}">${i+1}</i>`).join("")}</div></div>`;
- $("kpi").innerHTML=playing?ICO.pause:ICO.play;$("kpp").setAttribute("aria-label",playing?"Pausar":"Tocar");
+ st.innerHTML=`<div class="kst"><small>${K.step===0?T("Antes das páginas"):T("Depois das páginas")}</small><b>${T("Ouça {0} vezes",n)}</b><div class="kdot">${Array.from({length:n},(_,i)=>`<i class="${i<K.cnt?"on":i===K.cnt&&playing?"now":""}"></i>`).join("")}</div></div>`;
+ $("kpi").innerHTML=playing?ICO.pause:ICO.play;$("kpp").setAttribute("aria-label",playing?T("Pausar"):T("Tocar"));
  kTime();
 }
 function kTime(){if(!K)return;const d=A.duration||0,c=A.currentTime||0;if(!kseeking)$("kseek").value=d?Math.round(c/d*1000):0;$("kcur").textContent=mmss(c);$("krem").textContent="-"+mmss(d-c)}
@@ -608,7 +677,7 @@ $("krw").onclick=()=>{A.currentTime=Math.max(0,A.currentTime-10);kTime()};
 $("kfw").onclick=()=>{A.currentTime=Math.min(A.duration||0,A.currentTime+10);kTime()};
 $("krs").onclick=()=>{A.currentTime=0;if(A.paused)kgo()};
 $("ksk").onclick=()=>{K.cnt=need();stageDone()};
-$("kspd").onclick=()=>{kspi=(kspi+1)%SPD.length;A.playbackRate=SPD[kspi];$("kspl").textContent=String(SPD[kspi]).replace(".",",")+"x"};
+$("kspd").onclick=()=>{kspi=(kspi+1)%SPD.length;A.playbackRate=SPD[kspi];$("kspl").textContent=String(SPD[kspi]).replace(".",LG==="en"?".":",")+"x"};
 A.addEventListener("timeupdate",kTime);A.addEventListener("loadedmetadata",kTime);
 A.addEventListener("play",kDraw);A.addEventListener("pause",kDraw);
 A.addEventListener("ended",()=>{if(!K)return;K.cnt++;if(K.cnt<need()){A.currentTime=0;A.play().then(kDraw).catch(kDraw)}else stageDone()});
@@ -622,7 +691,7 @@ window.kanaBack=()=>{if(!$("klist").hidden&&$("kp").classList.contains("on")){$(
 
 const THI={dark:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'};
 const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches};
-function drawThm(){const d=isDark();$("thi").innerHTML=d?THI.light:THI.dark;$("thm").setAttribute("aria-label",d?"Modo claro":"Modo escuro")}
+function drawThm(){const d=isDark();$("thi").innerHTML=d?THI.light:THI.dark;$("thm").setAttribute("aria-label",d?T("Modo claro"):T("Modo escuro"))}
 $("thm").onclick=()=>{const t=isDark()?"light":"dark";document.documentElement.dataset.theme=t;try{localStorage.setItem("kana-theme",t)}catch(e){}drawThm()};
 drawThm();
 function goView(v){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));document.querySelectorAll(".bnav [data-v]").forEach(b=>b.dataset.v===v?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));scrollTo(0,0);if(v==="u")setTimeout(()=>{const c=document.querySelector(".pn.cur");if(c)c.scrollIntoView({block:"center"})},60);try{localStorage.setItem("kana-view",v)}catch(e){}}
