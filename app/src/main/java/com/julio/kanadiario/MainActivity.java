@@ -3,8 +3,6 @@ package com.julio.kanadiario;
 import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.net.Uri;
-import android.os.Build;
-import android.provider.Settings;
 import android.os.Bundle;
 import android.speech.tts.TextToSpeech;
 import android.webkit.JavascriptInterface;
@@ -20,13 +18,11 @@ import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.content.FileProvider;
 import androidx.core.content.pm.PackageInfoCompat;
 import androidx.webkit.WebViewAssetLoader;
 
 import org.json.JSONObject;
 
-import java.io.File;
 import java.util.Locale;
 
 public class MainActivity extends AppCompatActivity {
@@ -130,7 +126,6 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private Updater.Release found;
-    private File apk;
     private boolean busy = false;
 
     private void emit(String status, String detail) {
@@ -142,20 +137,6 @@ public class MainActivity extends AppCompatActivity {
         try {
             return PackageInfoCompat.getLongVersionCode(getPackageManager().getPackageInfo(getPackageName(), 0));
         } catch (Exception e) { return 0; }
-    }
-
-    private void startInstall() {
-        if (Build.VERSION.SDK_INT >= 26 && !getPackageManager().canRequestPackageInstalls()) {
-            emit("needperm", "");
-            startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName())));
-            return;
-        }
-        Uri u = FileProvider.getUriForFile(this, getPackageName() + ".fileprovider", apk);
-        Intent i = new Intent(Intent.ACTION_VIEW)
-                .setDataAndType(u, "application/vnd.android.package-archive")
-                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
-        emit("installing", "");
-        startActivity(i);
     }
 
     private class UpdateBridge {
@@ -174,21 +155,18 @@ public class MainActivity extends AppCompatActivity {
             }).start();
         }
 
+        /** Abre o APK novo no navegador. O próprio Android cuida do download e da instalação. */
         @JavascriptInterface
         public void install() {
-            if (busy || found == null) return;
-            if (apk != null && apk.exists()) { runOnUiThread(MainActivity.this::startInstall); return; }
-            busy = true;
-            new Thread(() -> {
+            if (found == null) return;
+            runOnUiThread(() -> {
                 try {
-                    File f = new File(new File(getCacheDir(), "updates"), "kana-diario.apk");
-                    Updater.download(found.url, f, pc -> emit("progress", String.valueOf(pc)));
-                    apk = f;
-                    runOnUiThread(MainActivity.this::startInstall);
+                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(found.url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                    emit("opened", "");
                 } catch (Exception e) {
                     emit("error", String.valueOf(e.getMessage()));
-                } finally { busy = false; }
-            }).start();
+                }
+            });
         }
     }
 
